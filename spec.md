@@ -60,24 +60,32 @@ let riders = [
 
 ```mermaid
 stateDiagram-v2
-    [*] --> 一覧表示
+    state "一覧表示（GET /riders）" as List
+    state "詳細表示（GET /riders/:number）" as Detail
+    state "新規登録画面（GET /riders/create）" as Create
+    state "新規登録処理（POST /riders）" as Register
+    state "編集画面（GET /riders/edit/:number）" as Edit
+    state "更新処理（POST /riders/update/:number）" as Update
+    state "削除処理（GET /riders/delete/:number）" as Delete
 
-    一覧表示 --> 詳細表示: ライダー名からリンク
-    一覧表示 --> 新規登録画面: 追加ボタン
+    [*] --> List
 
-    新規登録画面 --> 新規登録処理: 登録ボタン
-    新規登録処理 --> 一覧表示
-    新規登録画面 --> 一覧表示: 戻る
+    List --> Detail: ライダー名からリンク
+    List --> Create: 追加ボタン
 
-    詳細表示 --> 編集画面: 編集ボタン
-    編集画面 --> 更新処理: 更新ボタン
-    更新処理 --> 一覧表示
-    編集画面 --> 詳細表示: 戻る
+    Create --> Register: 登録ボタン
+    Register --> List
+    Create --> List: 戻る
 
-    詳細表示 --> 削除処理: 削除ボタン
-    削除処理 --> 一覧表示
+    Detail --> Edit: 編集ボタン
+    Edit --> Update: 更新ボタン
+    Update --> List
+    Edit --> Detail: 戻る
 
-    詳細表示 --> 一覧表示: 戻る
+    Detail --> Delete: 削除ボタン
+    Delete --> List
+
+    Detail --> List: 戻る
 ```
 ### 1.5 リソース名ごとの機能の詳細
 
@@ -214,24 +222,32 @@ let stands = [
 
 ```mermaid
 stateDiagram-v2
-    [*] --> 一覧表示
+    state "一覧表示（GET /stands）" as List
+    state "詳細表示（GET /stands/:number）" as Detail
+    state "新規登録画面（GET /stands/create）" as Create
+    state "新規登録処理（POST /stands）" as Register
+    state "編集画面（GET /stands/edit/:number）" as Edit
+    state "更新処理（POST /stands/update/:number）" as Update
+    state "削除処理（GET /stands/delete/:number）" as Delete
 
-    一覧表示 --> 詳細表示: スタンド名からリンク
-    一覧表示 --> 新規登録画面: 追加ボタン
+    [*] --> List
 
-    新規登録画面 --> 新規登録処理: 登録ボタン
-    新規登録処理 --> 一覧表示
-    新規登録画面 --> 一覧表示: 戻る
+    List --> Detail: スタンド名からリンク
+    List --> Create: 追加ボタン
 
-    詳細表示 --> 編集画面: 編集ボタン
-    編集画面 --> 更新処理: 更新ボタン
-    更新処理 --> 一覧表示
-    編集画面 --> 詳細表示: 戻る
+    Create --> Register: 登録ボタン
+    Register --> List
+    Create --> List: 戻る
 
-    詳細表示 --> 削除処理: 削除ボタン
-    削除処理 --> 一覧表示
+    Detail --> Edit: 編集ボタン
+    Edit --> Update: 更新ボタン
+    Update --> List
+    Edit --> Detail: 戻る
 
-    詳細表示 --> 一覧表示: 戻る
+    Detail --> Delete: 削除ボタン
+    Delete --> List
+
+    Detail --> List: 戻る
 ```
 
 ### 2.5 リソース名ごとの機能の詳細
@@ -370,24 +386,32 @@ let movies = [
 
 ```mermaid
 stateDiagram-v2
-    [*] --> 一覧表示
+    state "一覧表示（GET /movies）" as List
+    state "詳細表示（GET /movies/:number）" as Detail
+    state "新規登録画面（GET /movies/create）" as Create
+    state "新規登録処理（POST /movies）" as Register
+    state "編集画面（GET /movies/edit/:number）" as Edit
+    state "更新処理（POST /movies/update/:number）" as Update
+    state "削除処理（GET /movies/delete/:number）" as Delete
 
-    一覧表示 --> 詳細表示: 映画タイトルからリンク
-    一覧表示 --> 新規登録画面: 追加ボタン
+    [*] --> List
 
-    新規登録画面 --> 新規登録処理: 登録ボタン
-    新規登録処理 --> 一覧表示
-    新規登録画面 --> 一覧表示: 戻る
+    List --> Detail: 映画タイトルからリンク
+    List --> Create: 追加ボタン
 
-    詳細表示 --> 編集画面: 編集ボタン
-    編集画面 --> 更新処理: 更新ボタン
-    更新処理 --> 一覧表示
-    編集画面 --> 詳細表示: 戻る
+    Create --> Register: 登録ボタン
+    Register --> List
+    Create --> List: 戻る
 
-    詳細表示 --> 削除処理: 削除ボタン
-    削除処理 --> 一覧表示
+    Detail --> Edit: 編集ボタン
+    Edit --> Update: 更新ボタン
+    Update --> List
+    Edit --> Detail: 戻る
 
-    詳細表示 --> 一覧表示: 戻る
+    Detail --> Delete: 削除ボタン
+    Delete --> List
+
+    Detail --> List: 戻る
 ```
 
 ### 3.5 リソース名ごとの機能の詳細

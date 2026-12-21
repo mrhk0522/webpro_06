@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>仮面ライダー編集</title>
+</head>
+<body>
+    <h2>仮面ライダーの編集</h2>
+
+    <form action="/riders/update/<%= number %>" method="post">
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <td><%= data.id %></td>
+            </tr>
+            <tr>
+                <th>ライダー名</th>
+                <td>
+                    <input type="text" name="name"
+                        value="<%= data.name %>" required>
+                </td>
+            </tr>
+            <tr>
+                <th>登場作品</th>
+                <td>
+                    <input type="text" name="series"
+                        value="<%= data.series %>" required>
+                </td>
+            </tr>
+            <tr>
+                <th>変身者</th>
+                <td>
+                    <input type="text" name="user"
+                        value="<%= data.user %>" required>
+                </td>
+            </tr>
+            <tr>
+                <th>モチーフ</th>
+                <td>
+                    <input type="text" name="motif"
+                        value="<%= data.motif %>" required>
+                </td>
+            </tr>
+            <tr>
+                <th>説明</th>
+                <td>
+                    <textarea name="description" rows="5"
+                        cols="40" required><%= data.description %></textarea>
+                </td>
+            </tr>
+        </table>
+
+        <p>
+            <input type="submit" value="更新">
+        </p>
+    </form>
+
+    <a href="/riders/<%= number %>">詳細に戻る</a>
+</body>
+</html>

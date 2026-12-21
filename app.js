@@ -222,6 +222,41 @@ app.get("/riders/:number", (req, res) => {
     });
 });
 
+app.get("/riders/edit/:number", (req, res) => {
+    let number = req.params.number;
+
+    if (!/^(0|[1-9]\d*)$/.test(number) || !riders[number]) {
+        return res.status(404).send("指定されたライダーが見つかりません");
+    }
+
+    res.render("riders_edit", {
+        data: riders[number],
+        number: number
+    });
+});
+
+app.post("/riders/update/:number", (req, res) => {
+    let number = req.params.number;
+
+    if (!/^(0|[1-9]\d*)$/.test(number) || !riders[number]) {
+        return res.status(404).send("指定されたライダーが見つかりません");
+    }
+
+    let name = req.body.name;
+    let series = req.body.series;
+    let user = req.body.user;
+    let motif = req.body.motif;
+    let description = req.body.description;
+
+    riders[number].name = name;
+    riders[number].series = series;
+    riders[number].user = user;
+    riders[number].motif = motif;
+    riders[number].description = description;
+
+    res.redirect("/riders");
+});
+
 app.listen(8080, () => {
     console.log("Server running on port 8080");
 });

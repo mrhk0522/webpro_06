@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>仮面ライダーシステム</title>
+</head>
+<body>
+    <h2>仮面ライダー一覧</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>ライダー名</th>
+            <th>登場作品</th>
+        </tr>
+
+        <% for( let row of data ) { %>
+            <tr>
+                <td><%= row.id %></td>
+                <td><%= row.name %></td>
+                <td><%= row.series %></td>
+            </tr>
+        <% } %>
+    </table>
+</body>
+</html>

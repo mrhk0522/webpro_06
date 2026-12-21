@@ -14,11 +14,15 @@
             <th>登場作品</th>
         </tr>
 
-        <% for( let row of data ) { %>
+        <% for( let i = 0; i < data.length; i++ ) { %>
             <tr>
-                <td><%= row.id %></td>
-                <td><%= row.name %></td>
-                <td><%= row.series %></td>
+                <td><%= data[i].id %></td>
+                <td>
+                    <a href="/riders/<%= i %>">
+                        <%= data[i].name %>
+                    </a>
+                </td>
+                <td><%= data[i].series %></td>
             </tr>
         <% } %>
     </table>

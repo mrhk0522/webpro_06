@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>仮面ライダー詳細</title>
+</head>
+<body>
+    <h2>仮面ライダーの詳細</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <td><%= data.id %></td>
+        </tr>
+        <tr>
+            <th>ライダー名</th>
+            <td><%= data.name %></td>
+        </tr>
+        <tr>
+            <th>登場作品</th>
+            <td><%= data.series %></td>
+        </tr>
+        <tr>
+            <th>変身者</th>
+            <td><%= data.user %></td>
+        </tr>
+        <tr>
+            <th>モチーフ</th>
+            <td><%= data.motif %></td>
+        </tr>
+        <tr>
+            <th>説明</th>
+            <td><%= data.description %></td>
+        </tr>
+    </table>
+
+    <p>
+        <a href="/riders">一覧に戻る</a>
+    </p>
+</body>
+</html>

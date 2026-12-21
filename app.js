@@ -175,6 +175,21 @@ app.get("/riders", (req, res) => {
     res.render("riders", { data: riders });
 });
 
+app.get("/riders/:number", (req, res) => {
+    let number = req.params.number;
+    let rider = riders[number];
+
+    if (!Number.isInteger(Number(number)) || !rider ||
+        !/^(0|[1-9]\d*)$/.test(number)) {
+        return res.status(404).send("指定されたライダーが見つかりません");
+    }
+
+    res.render("riders_detail", {
+        data: rider,
+        number: number
+    });
+});
+
 app.listen(8080, () => {
     console.log("Server running on port 8080");
 });

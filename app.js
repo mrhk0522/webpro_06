@@ -257,6 +257,18 @@ app.post("/riders/update/:number", (req, res) => {
     res.redirect("/riders");
 });
 
+app.get("/riders/delete/:number", (req, res) => {
+    let number = req.params.number;
+
+    if (!/^(0|[1-9]\d*)$/.test(number) || !riders[number]) {
+        return res.status(404).send("指定されたライダーが見つかりません");
+    }
+
+    riders.splice(number, 1);
+
+    res.redirect("/riders");
+});
+
 app.listen(8080, () => {
     console.log("Server running on port 8080");
 });

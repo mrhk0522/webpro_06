@@ -40,6 +40,13 @@
         <input type="submit" value="編集">
     </form>
 
+    <br>
+
+    <form action="/riders/delete/<%= number %>" method="get"
+          onsubmit="return confirm('本当に削除しますか？')">
+        <input type="submit" value="削除">
+    </form>
+
     <p>
         <a href="/riders">一覧に戻る</a>
     </p>

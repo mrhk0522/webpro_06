@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>ジョジョスタンドシステム</title>
+</head>
+<body>
+    <h2>スタンド一覧</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>スタンド名</th>
+            <th>本体名</th>
+            <th>登場する部</th>
+        </tr>
+
+        <% for( let i = 0; i < data.length; i++ ) { %>
+            <tr>
+                <td><%= data[i].id %></td>
+                <td><%= data[i].name %></td>
+                <td><%= data[i].user %></td>
+                <td>第<%= data[i].part %>部</td>
+            </tr>
+        <% } %>
+    </table>
+</body>
+</html>

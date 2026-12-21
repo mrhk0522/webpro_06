@@ -432,6 +432,10 @@ app.get("/riders/delete/:number", (req, res) => {
     res.redirect("/riders");
 });
 
+app.get("/stands", (req, res) => {
+    res.render("stands", { data: stands });
+});
+
 app.listen(8080, () => {
     console.log("Server running on port 8080");
 });

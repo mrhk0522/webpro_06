@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>仮面ライダー新規登録</title>
+</head>
+<body>
+    <h2>仮面ライダーの新規登録</h2>
+
+    <form action="/riders" method="post">
+        <table border="1">
+            <tr>
+                <th>ライダー名</th>
+                <td><input type="text" name="name" required></td>
+            </tr>
+            <tr>
+                <th>登場作品</th>
+                <td><input type="text" name="series" required></td>
+            </tr>
+            <tr>
+                <th>変身者</th>
+                <td><input type="text" name="user" required></td>
+            </tr>
+            <tr>
+                <th>モチーフ</th>
+                <td><input type="text" name="motif" required></td>
+            </tr>
+            <tr>
+                <th>説明</th>
+                <td>
+                    <textarea name="description" rows="5" cols="40" required></textarea>
+                </td>
+            </tr>
+        </table>
+
+        <p>
+            <input type="submit" value="登録">
+        </p>
+    </form>
+
+    <a href="/riders">一覧に戻る</a>
+</body>
+</html>

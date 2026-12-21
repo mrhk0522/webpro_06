@@ -175,6 +175,38 @@ app.get("/riders", (req, res) => {
     res.render("riders", { data: riders });
 });
 
+app.get("/riders/create", (req, res) => {
+    res.render("riders_create");
+});
+
+app.post("/riders", (req, res) => {
+    let id = 1;
+
+    for( let row of riders ) {
+        if( row.id >= id ) {
+            id = row.id + 1;
+        }
+    }
+
+    let name = req.body.name;
+    let series = req.body.series;
+    let user = req.body.user;
+    let motif = req.body.motif;
+    let description = req.body.description;
+
+    let newdata = {
+        id: id,
+        name: name,
+        series: series,
+        user: user,
+        motif: motif,
+        description: description
+    };
+
+    riders.push( newdata );
+    res.redirect("/riders");
+});
+
 app.get("/riders/:number", (req, res) => {
     let number = req.params.number;
     let rider = riders[number];

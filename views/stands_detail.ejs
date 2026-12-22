@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>スタンド詳細</title>
+</head>
+<body>
+    <h2>スタンドの詳細</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <td><%= data.id %></td>
+        </tr>
+        <tr>
+            <th>スタンド名</th>
+            <td><%= data.name %></td>
+        </tr>
+        <tr>
+            <th>本体名</th>
+            <td><%= data.user %></td>
+        </tr>
+        <tr>
+            <th>登場する部</th>
+            <td>第<%= data.part %>部</td>
+        </tr>
+        <tr>
+            <th>スタンド能力</th>
+            <td><%= data.ability %></td>
+        </tr>
+        <tr>
+            <th>射程距離</th>
+            <td><%= data.range %></td>
+        </tr>
+    </table>
+
+    <p>
+        <a href="/stands">一覧に戻る</a>
+    </p>
+</body>
+</html>

@@ -436,6 +436,19 @@ app.get("/stands", (req, res) => {
     res.render("stands", { data: stands });
 });
 
+app.get("/stands/:number", (req, res) => {
+    let number = req.params.number;
+
+    if (!/^(0|[1-9]\d*)$/.test(number) || !stands[number]) {
+        return res.status(404).send("指定されたスタンドが見つかりません");
+    }
+
+    res.render("stands_detail", {
+        data: stands[number],
+        number: number
+    });
+});
+
 app.listen(8080, () => {
     console.log("Server running on port 8080");
 });

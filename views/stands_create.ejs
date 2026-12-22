@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>スタンド新規登録</title>
+</head>
+<body>
+    <h2>スタンドの新規登録</h2>
+
+    <form action="/stands" method="post">
+        <table border="1">
+            <tr>
+                <th>スタンド名</th>
+                <td><input type="text" name="name" required></td>
+            </tr>
+            <tr>
+                <th>本体名</th>
+                <td><input type="text" name="user" required></td>
+            </tr>
+            <tr>
+                <th>登場する部</th>
+                <td><input type="number" name="part" min="1" required></td>
+            </tr>
+            <tr>
+                <th>スタンド能力</th>
+                <td>
+                    <textarea name="ability" rows="5" cols="40" required></textarea>
+                </td>
+            </tr>
+            <tr>
+                <th>射程距離</th>
+                <td><input type="text" name="range" required></td>
+            </tr>
+        </table>
+
+        <p>
+            <input type="submit" value="登録">
+        </p>
+    </form>
+
+    <a href="/stands">一覧に戻る</a>
+</body>
+</html>

@@ -436,6 +436,42 @@ app.get("/stands", (req, res) => {
     res.render("stands", { data: stands });
 });
 
+app.get("/stands/create", (req, res) => {
+    res.render("stands_create");
+});
+
+app.post("/stands", (req, res) => {
+    let id = 1;
+
+    for( let row of stands ) {
+        if( row.id >= id ) {
+            id = row.id + 1;
+        }
+    }
+
+    let name = req.body.name;
+    let user = req.body.user;
+    let part = Number(req.body.part);
+    let ability = req.body.ability;
+    let range = req.body.range;
+
+    if (!Number.isInteger(part) || part < 1) {
+        return res.status(400).send("登場する部を正しく入力してください");
+    }
+
+    let newdata = {
+        id: id,
+        name: name,
+        user: user,
+        part: part,
+        ability: ability,
+        range: range
+    };
+
+    stands.push( newdata );
+    res.redirect("/stands");
+});
+
 app.get("/stands/:number", (req, res) => {
     let number = req.params.number;
 

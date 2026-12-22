@@ -33,6 +33,11 @@
             <td><%= data.range %></td>
         </tr>
     </table>
+    <br>
+
+    <form action="/stands/edit/<%= number %>" method="get">
+        <input type="submit" value="編集">
+    </form>
 
     <p>
         <a href="/stands">一覧に戻る</a>

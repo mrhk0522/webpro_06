@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>スタンド編集</title>
+</head>
+<body>
+    <h2>スタンドの編集</h2>
+
+    <form action="/stands/update/<%= number %>" method="post">
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <td><%= data.id %></td>
+            </tr>
+            <tr>
+                <th>スタンド名</th>
+                <td>
+                    <input type="text" name="name"
+                        value="<%= data.name %>" required>
+                </td>
+            </tr>
+            <tr>
+                <th>本体名</th>
+                <td>
+                    <input type="text" name="user"
+                        value="<%= data.user %>" required>
+                </td>
+            </tr>
+            <tr>
+                <th>登場する部</th>
+                <td>
+                    <input type="number" name="part"
+                        value="<%= data.part %>" min="1" required>
+                </td>
+            </tr>
+            <tr>
+                <th>スタンド能力</th>
+                <td>
+                    <textarea name="ability" rows="5"
+                        cols="40" required><%= data.ability %></textarea>
+                </td>
+            </tr>
+            <tr>
+                <th>射程距離</th>
+                <td>
+                    <input type="text" name="range"
+                        value="<%= data.range %>" required>
+                </td>
+            </tr>
+        </table>
+
+        <p>
+            <input type="submit" value="更新">
+        </p>
+    </form>
+
+    <a href="/stands/<%= number %>">詳細に戻る</a>
+</body>
+</html>

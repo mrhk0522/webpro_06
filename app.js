@@ -485,6 +485,45 @@ app.get("/stands/:number", (req, res) => {
     });
 });
 
+app.get("/stands/edit/:number", (req, res) => {
+    let number = req.params.number;
+
+    if (!/^(0|[1-9]\d*)$/.test(number) || !stands[number]) {
+        return res.status(404).send("指定されたスタンドが見つかりません");
+    }
+
+    res.render("stands_edit", {
+        data: stands[number],
+        number: number
+    });
+});
+
+app.post("/stands/update/:number", (req, res) => {
+    let number = req.params.number;
+
+    if (!/^(0|[1-9]\d*)$/.test(number) || !stands[number]) {
+        return res.status(404).send("指定されたスタンドが見つかりません");
+    }
+
+    let name = req.body.name;
+    let user = req.body.user;
+    let part = Number(req.body.part);
+    let ability = req.body.ability;
+    let range = req.body.range;
+
+    if (!Number.isInteger(part) || part < 1) {
+        return res.status(400).send("登場する部を正しく入力してください");
+    }
+
+    stands[number].name = name;
+    stands[number].user = user;
+    stands[number].part = part;
+    stands[number].ability = ability;
+    stands[number].range = range;
+
+    res.redirect("/stands");
+});
+
 app.listen(8080, () => {
     console.log("Server running on port 8080");
 });

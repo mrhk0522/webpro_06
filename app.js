@@ -524,6 +524,18 @@ app.post("/stands/update/:number", (req, res) => {
     res.redirect("/stands");
 });
 
+app.get("/stands/delete/:number", (req, res) => {
+    let number = req.params.number;
+
+    if (!/^(0|[1-9]\d*)$/.test(number) || !stands[number]) {
+        return res.status(404).send("指定されたスタンドが見つかりません");
+    }
+
+    stands.splice(number, 1);
+
+    res.redirect("/stands");
+});
+
 app.listen(8080, () => {
     console.log("Server running on port 8080");
 });

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>映画新規登録</title>
+</head>
+<body>
+    <h2>映画の新規登録</h2>
+
+    <form action="/movies" method="post">
+        <table border="1">
+            <tr>
+                <th>映画タイトル</th>
+                <td><input type="text" name="title" required></td>
+            </tr>
+            <tr>
+                <th>ジャンル</th>
+                <td><input type="text" name="genre" required></td>
+            </tr>
+            <tr>
+                <th>公開年</th>
+                <td><input type="number" name="year" min="1" required></td>
+            </tr>
+            <tr>
+                <th>あらすじ</th>
+                <td>
+                    <textarea name="description" rows="5" cols="40" required></textarea>
+                </td>
+            </tr>
+        </table>
+
+        <p>
+            <input type="submit" value="登録">
+        </p>
+    </form>
+
+    <a href="/movies">一覧に戻る</a>
+</body>
+</html>

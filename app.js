@@ -683,6 +683,40 @@ app.get("/movies", (req, res) => {
     res.render("movies", { data: movies });
 });
 
+app.get("/movies/create", (req, res) => {
+    res.render("movies_create");
+});
+
+app.post("/movies", (req, res) => {
+    let id = 1;
+
+    for( let row of movies ) {
+        if( row.id >= id ) {
+            id = row.id + 1;
+        }
+    }
+
+    let title = req.body.title;
+    let genre = req.body.genre;
+    let year = Number(req.body.year);
+    let description = req.body.description;
+
+    if (!Number.isInteger(year) || year < 1) {
+        return res.status(400).send("公開年を正しく入力してください");
+    }
+
+    let newdata = {
+        id: id,
+        title: title,
+        genre: genre,
+        year: year,
+        description: description
+    };
+
+    movies.push( newdata );
+    res.redirect("/movies");
+});
+
 app.get("/movies/:number", (req, res) => {
     let number = req.params.number;
 

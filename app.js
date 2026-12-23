@@ -683,6 +683,19 @@ app.get("/movies", (req, res) => {
     res.render("movies", { data: movies });
 });
 
+app.get("/movies/:number", (req, res) => {
+    let number = req.params.number;
+
+    if (!/^(0|[1-9]\d*)$/.test(number) || !movies[number]) {
+        return res.status(404).send("指定された映画が見つかりません");
+    }
+
+    res.render("movies_detail", {
+        data: movies[number],
+        number: number
+    });
+});
+
 app.listen(8080, () => {
     console.log("Server running on port 8080");
 });

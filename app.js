@@ -767,6 +767,18 @@ app.post("/movies/update/:number", (req, res) => {
     res.redirect("/movies");
 });
 
+app.get("/movies/delete/:number", (req, res) => {
+    let number = req.params.number;
+
+    if (!/^(0|[1-9]\d*)$/.test(number) || !movies[number]) {
+        return res.status(404).send("指定された映画が見つかりません");
+    }
+
+    movies.splice(number, 1);
+
+    res.redirect("/movies");
+});
+
 app.listen(8080, () => {
     console.log("Server running on port 8080");
 });

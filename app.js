@@ -730,6 +730,43 @@ app.get("/movies/:number", (req, res) => {
     });
 });
 
+app.get("/movies/edit/:number", (req, res) => {
+    let number = req.params.number;
+
+    if (!/^(0|[1-9]\d*)$/.test(number) || !movies[number]) {
+        return res.status(404).send("指定された映画が見つかりません");
+    }
+
+    res.render("movies_edit", {
+        data: movies[number],
+        number: number
+    });
+});
+
+app.post("/movies/update/:number", (req, res) => {
+    let number = req.params.number;
+
+    if (!/^(0|[1-9]\d*)$/.test(number) || !movies[number]) {
+        return res.status(404).send("指定された映画が見つかりません");
+    }
+
+    let title = req.body.title;
+    let genre = req.body.genre;
+    let year = Number(req.body.year);
+    let description = req.body.description;
+
+    if (!Number.isInteger(year) || year < 1) {
+        return res.status(400).send("公開年を正しく入力してください");
+    }
+
+    movies[number].title = title;
+    movies[number].genre = genre;
+    movies[number].year = year;
+    movies[number].description = description;
+
+    res.redirect("/movies");
+});
+
 app.listen(8080, () => {
     console.log("Server running on port 8080");
 });

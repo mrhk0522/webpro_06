@@ -54,19 +54,18 @@
     - [x] データ削除機能
     - [x] 動作確認
 
-  - [ ] CSSによるデザインの調整
+  - [x] CSSによるデザインの調整
   - [x] 各ページのリンクの確認
   - [x] JavaScriptファイルの先頭に"use strict";を記述
   - [x] 3システムの操作方法の統一
-  - [ ] Githubリポジトリへの登録
 
 - [ ] 管理者向けドキュメントの構成
   - [ ] インストールから起動までの手順確認 :computer:
-  - [ ] インストール方法 :writing_hand:
-  - [ ] 起動方法 :writing_hand:
-  - [ ] 起動できない場合 :writing_hand:
-  - [ ] 終了方法 :writing_hand:
-  - [ ] 分かっている不具合 :writing_hand:
+  - [x] インストール方法 :writing_hand:
+  - [x] 起動方法 :writing_hand:
+  - [x] 起動できない場合 :writing_hand:
+  - [x] 終了方法 :writing_hand:
+  - [x] 分かっている不具合 :writing_hand:
 
 - [ ] 利用者向けドキュメントの作業
   - [ ] 対象とするシステムの決定 :thinking:

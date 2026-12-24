@@ -90,6 +90,32 @@ npm list express ejs
 
 ## 4．起動方法
 
+ターミナルでwebpro_06ディレクトリに移動し，以下のコマンドを実行する．
+
+```bash
+node app.js
+```
+
+正常に起動すると，ターミナルに以下のメッセージが表示される．
+
+```text
+Server running on port 8080
+```
+
+サーバを起動した状態でWebブラウザを開き，以下のURLにアクセスする．
+
+| システム名 | URL |
+|---|---|
+| 仮面ライダーシステム | [http://localhost:8080/riders](http://localhost:8080/riders) |
+| ジョジョスタンドシステム | [http://localhost:8080/stands](http://localhost:8080/stands) |
+| 映画システム | [http://localhost:8080/movies](http://localhost:8080/movies) |
+
+各システムの一覧画面が正常に表示されることを確認する．
+
+3つのシステムは共通のサーバで動作するため，個別にサーバを起動する必要はない．
+
+また，システムの利用中はサーバを起動したターミナルを終了しないこと．
+
 ## 5．起動できない場合
 
 ## 6．終了方法

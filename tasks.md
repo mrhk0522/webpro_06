@@ -59,8 +59,8 @@
   - [x] JavaScriptファイルの先頭に"use strict";を記述
   - [x] 3システムの操作方法の統一
 
-- [ ] 管理者向けドキュメントの構成
-  - [ ] インストールから起動までの手順確認 :computer:
+- [x] 管理者向けドキュメントの構成
+  - [x] インストールから起動までの手順確認 :computer:
   - [x] インストール方法 :writing_hand:
   - [x] 起動方法 :writing_hand:
   - [x] 起動できない場合 :writing_hand:

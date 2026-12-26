@@ -6,6 +6,20 @@
 
 https://github.com/mrhk0522/webpro_06
 
+## ファイル構成
+
+本システムでは，3つのシステムのサーバ側の処理を
+app.jsにまとめ，各画面の表示にはEJSを使用する．
+EJSファイルはviewsディレクトリに配置する．
+
+| ファイル名 | 役割 |
+|---|---|
+| app.js | データの管理，ルーティング，CRUD処理 |
+| riders.ejs，stands.ejs，movies.ejs | 一覧画面 |
+| riders_detail.ejs，stands_detail.ejs，movies_detail.ejs | 詳細画面 |
+| riders_create.ejs，stands_create.ejs，movies_create.ejs | 新規登録画面 |
+| riders_edit.ejs，stands_edit.ejs，movies_edit.ejs | 編集画面 |
+
 ## 1．仮面ライダーシステム
 
 ### 1.1 概要
